@@ -36,87 +36,187 @@
   <!-- Section 2: Data Accessed & Collected -->
   <div class="section">
     <h2>البيانات التي يتم الوصول إليها وجمعها</h2>
-    <p>فيما يلي قائمة شاملة بجميع البيانات التي يصل إليها التطبيق أو يجمعها:</p>
-    <p class="en">Below is a comprehensive list of all data accessed and/or collected by the app:</p>
+    <p>فيما يلي قائمة شاملة بجميع فئات البيانات وفقاً لمتطلبات Google Play، مع تحديد ما يتم جمعه وما لا يتم جمعه:</p>
+    <p class="en">Below is a comprehensive disclosure of all data categories according to Google Play requirements, specifying what is and is not collected:</p>
+
+    <h3>البيانات التي يتم جمعها أو الوصول إليها</h3>
+    <h3 class="en" style="color: #A0BFB4; font-size: 0.9em;">Data That IS Collected or Accessed</h3>
 
     <table>
-      <tr><th>نوع البيانات</th><th>الوصول/الجمع</th><th>الاستخدام</th><th>المشاركة</th></tr>
+      <tr><th>نوع البيانات</th><th>الوصول/الجمع</th><th>الغرض من الاستخدام</th><th>المشاركة مع أطراف ثالثة</th><th>مدة الاحتفاظ</th></tr>
       <tr>
-        <td><strong>الموقع الجغرافي</strong> (خطوط الطول والعرض)</td>
-        <td>يتم الوصول إليه بإذن المستخدم</td>
-        <td>حساب مواقيت الصلاة واتجاه القبلة فقط</td>
-        <td>يُرسل إلى API مواقيت الصلاة (aladhan.com) — لا يُخزَّن على أي خادم</td>
+        <td><strong>الموقع الجغرافي الدقيق</strong><br>(Precise Location)<br>خطوط الطول والعرض</td>
+        <td>يتم الوصول إليه فقط عند طلب المستخدم — يتطلب إذن صريح</td>
+        <td>حساب مواقيت الصلاة الخمس واتجاه القبلة بناءً على الموقع الجغرافي</td>
+        <td><strong>نعم</strong> — يُرسل إلى Aladhan API (aladhan.com) عبر HTTPS لحساب مواقيت الصلاة. البيانات لا تُخزَّن على خوادم Aladhan وفقاً لسياسة خصوصيتهم</td>
+        <td>يُحفظ محلياً على الجهاز حتى يقوم المستخدم بتحديثه أو حذف التطبيق</td>
       </tr>
       <tr>
-        <td><strong>التسجيلات الصوتية</strong> (الميكروفون)</td>
-        <td>يتم الوصول إليه بإذن المستخدم في وضع الحفظ فقط</td>
-        <td>تسجيل تلاوة القرآن ومقارنتها بالنص</td>
-        <td>يُرسل إلى خدمة التعرف على الكلام (HuggingFace Whisper API) للتحويل إلى نص — لا يُخزَّن</td>
+        <td><strong>ملفات صوتية</strong><br>(Audio Files)<br>تسجيلات الميكروفون</td>
+        <td>يتم الوصول إليه فقط في وضع الحفظ/التلاوة — يتطلب إذن صريح</td>
+        <td>تسجيل تلاوة القرآن الكريم من المستخدم ومقارنتها بالنص الصحيح لمساعدة الحفظ</td>
+        <td><strong>نعم</strong> — يُرسل الصوت إلى HuggingFace Whisper API عبر HTTPS للتحويل إلى نص. التسجيلات تُحذف فوراً بعد المعالجة ولا تُخزَّن على خوادمهم</td>
+        <td>لا يُحتفظ بالتسجيلات — تُحذف مباشرةً بعد التحويل إلى نص</td>
       </tr>
       <tr>
-        <td><strong>بيانات المستشعرات</strong> (البوصلة/المغناطيس)</td>
-        <td>يتم الوصول إليه تلقائياً في شاشة القبلة</td>
-        <td>تحديد اتجاه القبلة</td>
-        <td>لا يُشارَك — يُستخدم محلياً فقط</td>
+        <td><strong>بيانات المستشعرات</strong><br>(Device Sensors)<br>البوصلة/المغناطيس</td>
+        <td>يتم الوصول إليه تلقائياً عند فتح شاشة القبلة</td>
+        <td>استخدام بيانات البوصلة المغناطيسية لتحديد اتجاه القبلة بدقة</td>
+        <td><strong>لا</strong> — يُستخدم محلياً فقط ولا يُرسل لأي طرف ثالث</td>
+        <td>لا يُحتفظ بها — تُستخدم في الوقت الفعلي فقط</td>
       </tr>
       <tr>
-        <td><strong>اسم المستخدم</strong> (اختياري)</td>
-        <td>يُدخله المستخدم طوعياً</td>
-        <td>عرض تحية شخصية على الشاشة الرئيسية</td>
-        <td>لا يُشارَك — يُخزَّن محلياً فقط</td>
+        <td><strong>معلومات شخصية محدودة</strong><br>(Personal Info)<br>اسم المستخدم الاختياري</td>
+        <td>يُدخله المستخدم طوعياً في إعدادات التطبيق</td>
+        <td>عرض تحية شخصية على الشاشة الرئيسية (مثل: "السلام عليكم، أحمد")</td>
+        <td><strong>لا</strong> — يُخزَّن محلياً فقط ولا يُرسل لأي طرف ثالث</td>
+        <td>يُحفظ حتى يقوم المستخدم بتغييره أو حذف التطبيق</td>
       </tr>
       <tr>
-        <td><strong>بيانات التقدم والإعدادات</strong></td>
-        <td>يُنشئها التطبيق محلياً</td>
-        <td>تتبع تقدم القراءة، الختمات، الأهداف اليومية، الإشارات المرجعية</td>
-        <td>لا يُشارَك — يُخزَّن محلياً فقط على الجهاز</td>
+        <td><strong>نشاط التطبيق</strong><br>(App Activity)<br>تقدم القراءة والعبادات</td>
+        <td>يُنشئها التطبيق محلياً بناءً على استخدام المستخدم</td>
+        <td>تتبع تقدم قراءة القرآن، الختمات، الأهداف اليومية للعبادات الإسلامية، الإشارات المرجعية، وقت القراءة</td>
+        <td><strong>لا</strong> — جميع البيانات تُخزَّن محلياً فقط ولا تُرسل لأي خادم أو طرف ثالث</td>
+        <td>يُحفظ حتى حذف التطبيق</td>
       </tr>
       <tr>
-        <td><strong>بيانات الصحة والعافية</strong></td>
-        <td><strong>لا يتم الوصول إليها أو جمعها</strong></td>
-        <td>لا ينطبق — التطبيق لا يجمع أي بيانات صحية أو بيانات لياقة بدنية أو بيانات طبية</td>
-        <td>لا ينطبق</td>
+        <td><strong>ملفات وإعدادات التطبيق</strong><br>(App Info & Performance)<br>التفضيلات والإعدادات</td>
+        <td>يُنشئها التطبيق بناءً على اختيارات المستخدم</td>
+        <td>حفظ إعدادات التطبيق (اللغة، حجم الخط، القارئ المفضل، طريقة حساب الصلاة، إعدادات الإشعارات)</td>
+        <td><strong>لا</strong> — تُخزَّن محلياً فقط</td>
+        <td>يُحفظ حتى حذف التطبيق</td>
       </tr>
     </table>
 
     <div class="en">
       <table>
-        <tr><th>Data Type</th><th>Access/Collection</th><th>Usage</th><th>Sharing</th></tr>
+        <tr><th>Data Type</th><th>Access/Collection</th><th>Purpose of Use</th><th>Third-Party Sharing</th><th>Retention Period</th></tr>
         <tr>
-          <td><strong>Location</strong> (lat/lng coordinates)</td>
-          <td>Accessed with user permission</td>
-          <td>Calculate prayer times and Qibla direction only</td>
-          <td>Sent to prayer times API (aladhan.com) — not stored on any server</td>
+          <td><strong>Precise Location</strong><br>GPS coordinates (lat/lng)</td>
+          <td>Accessed only when requested by user — requires explicit permission</td>
+          <td>Calculate the five daily prayer times and Qibla direction based on geographic location</td>
+          <td><strong>YES</strong> — Sent to Aladhan API (aladhan.com) via HTTPS to calculate prayer times. Data is not stored on Aladhan servers according to their privacy policy</td>
+          <td>Cached locally on device until user updates it or uninstalls app</td>
         </tr>
         <tr>
-          <td><strong>Audio Recordings</strong> (microphone)</td>
-          <td>Accessed with user permission in Hifz mode only</td>
-          <td>Record Quran recitation and compare to text</td>
-          <td>Sent to speech recognition service (HuggingFace Whisper API) for transcription — not stored</td>
+          <td><strong>Audio Files</strong><br>Microphone recordings</td>
+          <td>Accessed only in Hifz/Recitation mode — requires explicit permission</td>
+          <td>Record user's Quran recitation and compare it to correct text to assist memorization</td>
+          <td><strong>YES</strong> — Audio sent to HuggingFace Whisper API via HTTPS for speech-to-text transcription. Recordings are deleted immediately after processing and not stored on their servers</td>
+          <td>Not retained — deleted immediately after transcription</td>
         </tr>
         <tr>
-          <td><strong>Sensor Data</strong> (compass/magnetometer)</td>
-          <td>Accessed automatically on Qibla screen</td>
-          <td>Determine Qibla direction</td>
-          <td>Not shared — used locally only</td>
+          <td><strong>Device Sensors</strong><br>Compass/magnetometer</td>
+          <td>Accessed automatically when Qibla screen is opened</td>
+          <td>Use magnetic compass data to accurately determine Qibla direction</td>
+          <td><strong>NO</strong> — Used locally only, never sent to any third party</td>
+          <td>Not retained — used in real-time only</td>
         </tr>
         <tr>
-          <td><strong>User Name</strong> (optional)</td>
-          <td>Voluntarily entered by user</td>
-          <td>Display personalized greeting on home screen</td>
-          <td>Not shared — stored locally only</td>
+          <td><strong>Limited Personal Info</strong><br>Optional user name</td>
+          <td>Voluntarily entered by user in app settings</td>
+          <td>Display personalized greeting on home screen (e.g., "As-salamu alaykum, Ahmed")</td>
+          <td><strong>NO</strong> — Stored locally only, never sent to any third party</td>
+          <td>Retained until user changes it or uninstalls app</td>
         </tr>
         <tr>
-          <td><strong>Progress & Settings Data</strong></td>
-          <td>Generated locally by the app</td>
-          <td>Track reading progress, khatma, daily targets, bookmarks</td>
-          <td>Not shared — stored locally on device only</td>
+          <td><strong>App Activity</strong><br>Reading progress & worship tracking</td>
+          <td>Generated locally by the app based on user activity</td>
+          <td>Track Quran reading progress, khatma completion, daily Islamic worship targets, bookmarks, reading time</td>
+          <td><strong>NO</strong> — All data stored locally only, never sent to any server or third party</td>
+          <td>Retained until app is uninstalled</td>
         </tr>
+        <tr>
+          <td><strong>App Info & Performance</strong><br>Preferences and settings</td>
+          <td>Generated by app based on user choices</td>
+          <td>Save app settings (language, font size, preferred reciter, prayer calculation method, notification settings)</td>
+          <td><strong>NO</strong> — Stored locally only</td>
+          <td>Retained until app is uninstalled</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 32px;">البيانات التي لا يتم جمعها على الإطلاق</h3>
+    <h3 class="en" style="color: #A0BFB4; font-size: 0.9em; margin-top: 8px;">Data That is NOT Collected At All</h3>
+
+    <table>
+      <tr><th>فئة البيانات</th><th>الحالة</th></tr>
+      <tr>
+        <td><strong>بيانات الصحة والعافية</strong><br>(Health & Fitness Data)</td>
+        <td><strong>لا يتم جمعها أو الوصول إليها بأي شكل</strong> — التطبيق لا يجمع: معدل نبضات القلب، ضغط الدم، الوزن، الطول، السعرات الحرارية، الخطوات، النوم، أو أي بيانات صحية أو لياقة بدنية أو طبية</td>
+      </tr>
+      <tr>
+        <td><strong>المعلومات المالية</strong><br>(Financial Info)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يطلب أو يخزن أي معلومات بطاقات ائتمان أو حسابات بنكية أو معلومات دفع</td>
+      </tr>
+      <tr>
+        <td><strong>الرسائل</strong><br>(Messages)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يصل إلى الرسائل النصية أو البريد الإلكتروني أو أي رسائل</td>
+      </tr>
+      <tr>
+        <td><strong>الصور والفيديوهات</strong><br>(Photos & Videos)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يصل إلى معرض الصور أو الكاميرا أو الفيديوهات</td>
+      </tr>
+      <tr>
+        <td><strong>الملفات والمستندات</strong><br>(Files & Docs)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يصل إلى ملفات المستخدم أو مستنداته</td>
+      </tr>
+      <tr>
+        <td><strong>التقويم</strong><br>(Calendar)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يصل إلى التقويم أو الأحداث</td>
+      </tr>
+      <tr>
+        <td><strong>جهات الاتصال</strong><br>(Contacts)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يصل إلى قائمة جهات الاتصال</td>
+      </tr>
+      <tr>
+        <td><strong>سجل التصفح</strong><br>(Web Browsing)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يتتبع سجل التصفح على الإنترنت</td>
+      </tr>
+      <tr>
+        <td><strong>معرّفات الجهاز</strong><br>(Device IDs)</td>
+        <td><strong>لا يتم جمعها</strong> — التطبيق لا يجمع IMEI أو Android ID أو معرّفات إعلانية أو أي معرّفات جهاز</td>
+      </tr>
+    </table>
+
+    <div class="en">
+      <table>
+        <tr><th>Data Category</th><th>Status</th></tr>
         <tr>
           <td><strong>Health & Fitness Data</strong></td>
-          <td><strong>Not accessed or collected</strong></td>
-          <td>N/A — the app does not collect any health data, fitness data, or medical information</td>
-          <td>N/A</td>
+          <td><strong>NOT collected or accessed in any way</strong> — The app does not collect: heart rate, blood pressure, weight, height, calories, steps, sleep data, or any health, fitness, or medical information</td>
+        </tr>
+        <tr>
+          <td><strong>Financial Info</strong></td>
+          <td><strong>NOT collected</strong> — The app does not request or store any credit card, bank account, or payment information</td>
+        </tr>
+        <tr>
+          <td><strong>Messages</strong></td>
+          <td><strong>NOT collected</strong> — The app does not access SMS, email, or any messages</td>
+        </tr>
+        <tr>
+          <td><strong>Photos & Videos</strong></td>
+          <td><strong>NOT collected</strong> — The app does not access photo gallery, camera, or videos</td>
+        </tr>
+        <tr>
+          <td><strong>Files & Docs</strong></td>
+          <td><strong>NOT collected</strong> — The app does not access user files or documents</td>
+        </tr>
+        <tr>
+          <td><strong>Calendar</strong></td>
+          <td><strong>NOT collected</strong> — The app does not access calendar or events</td>
+        </tr>
+        <tr>
+          <td><strong>Contacts</strong></td>
+          <td><strong>NOT collected</strong> — The app does not access contact list</td>
+        </tr>
+        <tr>
+          <td><strong>Web Browsing</strong></td>
+          <td><strong>NOT collected</strong> — The app does not track web browsing history</td>
+        </tr>
+        <tr>
+          <td><strong>Device IDs</strong></td>
+          <td><strong>NOT collected</strong> — The app does not collect IMEI, Android ID, advertising IDs, or any device identifiers</td>
         </tr>
       </table>
     </div>
@@ -124,11 +224,71 @@
 
   <!-- Section 3: Health Data Disclaimer -->
   <div class="section">
-    <h2>بيان بشأن البيانات الصحية</h2>
-    <p><strong>هذا التطبيق لا يجمع أو يصل إلى أو يستخدم أو يشارك أي بيانات صحية أو بيانات لياقة بدنية أو بيانات طبية من أي نوع.</strong></p>
-    <p>ميزة "حاسب نفسك" (الأهداف اليومية) في التطبيق هي لتتبع العبادات الإسلامية فقط (مثل الصلاة، قراءة القرآن، الأذكار) وليست مرتبطة بأي بيانات صحية أو بدنية. جميع هذه البيانات تُخزَّن محلياً على الجهاز فقط ولا تُرسل إلى أي خادم.</p>
-    <p class="en"><strong>This app does not collect, access, use, or share any health data, fitness data, or medical information of any kind.</strong></p>
-    <p class="en">The "Daily Accountability" (حاسب نفسك) feature in the app is solely for tracking Islamic worship activities (such as prayer, Quran reading, adhkar) and is not related to any health or fitness data. All such data is stored locally on the device only and is never sent to any server.</p>
+    <h2>بيان صريح بشأن البيانات الصحية واللياقة البدنية</h2>
+    <p><strong style="font-size: 1.1em; color: #D4A847;">هذا التطبيق لا يجمع أو يصل إلى أو يستخدم أو يشارك أي بيانات صحية أو بيانات لياقة بدنية أو بيانات طبية من أي نوع.</strong></p>
+
+    <h3>تفصيل بيانات الصحة واللياقة التي لا يتم جمعها:</h3>
+    <ul>
+      <li>لا نجمع أو نصل إلى: معدل نبضات القلب، ضغط الدم، مستويات السكر في الدم</li>
+      <li>لا نجمع أو نصل إلى: الوزن، الطول، مؤشر كتلة الجسم (BMI)</li>
+      <li>لا نجمع أو نصل إلى: السعرات الحرارية المحروقة أو المستهلكة</li>
+      <li>لا نجمع أو نصل إلى: عدد الخطوات، المسافة المقطوعة، النشاط البدني</li>
+      <li>لا نجمع أو نصل إلى: بيانات النوم، دورات النوم، جودة النوم</li>
+      <li>لا نجمع أو نصل إلى: بيانات التمارين الرياضية، التدريبات، اللياقة</li>
+      <li>لا نجمع أو نصل إلى: أي بيانات طبية أو صحية أو جسدية أخرى</li>
+      <li>لا نتكامل مع Google Fit أو Samsung Health أو أي تطبيق صحي</li>
+      <li>لا نستخدم أي APIs أو SDKs متعلقة بالصحة أو اللياقة</li>
+    </ul>
+
+    <h3>توضيح حول ميزة "حاسب نفسك" (الأهداف اليومية):</h3>
+    <p>ميزة "حاسب نفسك" في هذا التطبيق هي <strong>أداة روحية إسلامية فقط</strong> وليست أداة صحية أو لياقة بدنية. هذه الميزة تتيح للمسلمين تتبع:</p>
+    <ul>
+      <li><strong>الصلوات الخمس المفروضة</strong> (فجر، ظهر، عصر، مغرب، عشاء) — عبادة روحية</li>
+      <li><strong>قراءة القرآن الكريم</strong> (عدد الصفحات أو السور المقروءة) — عبادة روحية</li>
+      <li><strong>الأذكار والأدعية</strong> (مثل أذكار الصباح والمساء) — عبادة روحية</li>
+      <li><strong>وقت القراءة</strong> (بالدقائق) — لتتبع الوقت المستثمر في قراءة القرآن، وليس نشاط بدني</li>
+    </ul>
+    <p><strong>هذه البيانات روحية وليست صحية أو بدنية.</strong> لا علاقة لها بأي مقاييس جسدية أو صحية. جميع هذه البيانات:</p>
+    <ul>
+      <li>تُخزَّن محلياً فقط على جهاز المستخدم باستخدام AsyncStorage</li>
+      <li>لا تُرسل إلى أي خادم أو خدمة خارجية على الإطلاق</li>
+      <li>لا تُستخدم لأي غرض صحي أو طبي أو تحليلي</li>
+      <li>يمكن حذفها بالكامل بإزالة التطبيق</li>
+    </ul>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Explicit Statement on Health & Fitness Data</h3>
+      <p><strong style="font-size: 1.1em; color: #D4A847;">This app does NOT collect, access, use, or share any health data, fitness data, or medical information of any kind.</strong></p>
+
+      <h3 style="color: #A0BFB4; font-size: 0.95em;">Health & Fitness Data That is NOT Collected:</h3>
+      <ul class="en-list">
+        <li>We do NOT collect or access: heart rate, blood pressure, blood glucose levels</li>
+        <li>We do NOT collect or access: weight, height, body mass index (BMI)</li>
+        <li>We do NOT collect or access: calories burned or consumed</li>
+        <li>We do NOT collect or access: step count, distance traveled, physical activity</li>
+        <li>We do NOT collect or access: sleep data, sleep cycles, sleep quality</li>
+        <li>We do NOT collect or access: exercise data, workouts, fitness metrics</li>
+        <li>We do NOT collect or access: any other medical, health, or physical data</li>
+        <li>We do NOT integrate with Google Fit, Samsung Health, or any health apps</li>
+        <li>We do NOT use any health or fitness-related APIs or SDKs</li>
+      </ul>
+
+      <h3 style="color: #A0BFB4; font-size: 0.95em;">Clarification on "Daily Accountability" (Hasib Nafsak) Feature:</h3>
+      <p>The "Daily Accountability" feature in this app is a <strong>spiritual Islamic tool ONLY</strong> and is NOT a health or fitness tracker. This feature allows Muslims to track:</p>
+      <ul class="en-list">
+        <li><strong>Five obligatory prayers</strong> (Fajr, Dhuhr, Asr, Maghrib, Isha) — spiritual worship</li>
+        <li><strong>Quran reading</strong> (number of pages or surahs read) — spiritual worship</li>
+        <li><strong>Adhkar and supplications</strong> (such as morning/evening remembrances) — spiritual worship</li>
+        <li><strong>Reading time</strong> (in minutes) — to track time invested in Quran reading, NOT physical activity</li>
+      </ul>
+      <p><strong>This data is spiritual, NOT health or fitness-related.</strong> It has no connection to any physical or health metrics. All this data:</p>
+      <ul class="en-list">
+        <li>Is stored locally only on the user's device using AsyncStorage</li>
+        <li>Is NEVER sent to any server or external service whatsoever</li>
+        <li>Is NOT used for any health, medical, or analytical purposes</li>
+        <li>Can be completely deleted by uninstalling the app</li>
+      </ul>
+    </div>
   </div>
 
   <!-- Section 4: Permissions -->
@@ -158,21 +318,81 @@
 
   <!-- Section 5: Third-Party Services -->
   <div class="section">
-    <h2>الخدمات الخارجية</h2>
-    <p>يتصل التطبيق بالخدمات التالية عبر الإنترنت:</p>
-    <ul>
-      <li><strong>Aladhan API</strong> (aladhan.com): لجلب مواقيت الصلاة — يُرسل إحداثيات الموقع فقط</li>
-      <li><strong>EveryAyah</strong> (everyayah.com): لتشغيل تلاوات القرآن — لا تُرسل بيانات شخصية</li>
-      <li><strong>Quran.com API</strong>: لجلب نص القرآن والتفسير — لا تُرسل بيانات شخصية</li>
-      <li><strong>HuggingFace Whisper API</strong>: لتحويل التسجيلات الصوتية إلى نص في وضع الحفظ — تُرسل التسجيلات الصوتية فقط ولا تُخزَّن</li>
-    </ul>
-    <p class="en">The app connects to the following services:</p>
-    <ul class="en-list" style="color: #A0BFB4; font-size: 0.9em;">
-      <li><strong>Aladhan API</strong> (aladhan.com): Fetches prayer times — sends location coordinates only</li>
-      <li><strong>EveryAyah</strong> (everyayah.com): Streams Quran recitations — no personal data sent</li>
-      <li><strong>Quran.com API</strong>: Fetches Quran text and tafsir — no personal data sent</li>
-      <li><strong>HuggingFace Whisper API</strong>: Transcribes audio recordings in Hifz mode — audio sent for processing only, not stored</li>
-    </ul>
+    <h2>الخدمات الخارجية ومشاركة البيانات</h2>
+    <p>يتصل التطبيق بالخدمات الخارجية التالية فقط، وفيما يلي تفصيل كامل للبيانات المشاركة مع كل خدمة:</p>
+
+    <table>
+      <tr><th>الخدمة</th><th>البيانات المُرسلة</th><th>الغرض</th><th>طريقة النقل</th><th>سياسة الاحتفاظ</th></tr>
+      <tr>
+        <td><strong>Aladhan API</strong><br>(aladhan.com)</td>
+        <td>إحداثيات الموقع الجغرافي (خطوط الطول والعرض) فقط</td>
+        <td>حساب مواقيت الصلاة الخمس بناءً على الموقع</td>
+        <td>HTTPS مشفر</td>
+        <td>لا يتم تخزين البيانات على خوادمهم وفقاً لسياسة خصوصيتهم</td>
+      </tr>
+      <tr>
+        <td><strong>HuggingFace Whisper API</strong><br>(huggingface.co)</td>
+        <td>ملفات التسجيل الصوتي فقط (تلاوة القرآن)</td>
+        <td>تحويل الصوت إلى نص للمقارنة مع النص الصحيح</td>
+        <td>HTTPS مشفر</td>
+        <td>التسجيلات تُحذف فوراً بعد المعالجة — لا يتم تخزينها على خوادمهم</td>
+      </tr>
+      <tr>
+        <td><strong>Quran.com API</strong><br>(api.quran.com)</td>
+        <td>لا تُرسل أي بيانات شخصية — طلبات API فقط</td>
+        <td>جلب نص القرآن والتفسير</td>
+        <td>HTTPS مشفر</td>
+        <td>لا ينطبق — لا تُرسل بيانات شخصية</td>
+      </tr>
+      <tr>
+        <td><strong>EveryAyah</strong><br>(everyayah.com)</td>
+        <td>لا تُرسل أي بيانات شخصية — طلبات تشغيل صوتي فقط</td>
+        <td>تشغيل تلاوات القرآن</td>
+        <td>HTTPS مشفر</td>
+        <td>لا ينطبق — لا تُرسل بيانات شخصية</td>
+      </tr>
+    </table>
+
+    <p><strong>ملاحظة هامة:</strong> التطبيق <strong>لا يستخدم</strong> أي خدمات تحليلات (Google Analytics، Firebase Analytics، إلخ) أو أي خدمات تتبع أو إعلانات. الخدمات المذكورة أعلاه هي الوحيدة التي يتصل بها التطبيق.</p>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Third-Party Services and Data Sharing</h3>
+      <p>The app connects to the following third-party services only. Below is a complete breakdown of data shared with each service:</p>
+
+      <table>
+        <tr><th>Service</th><th>Data Sent</th><th>Purpose</th><th>Transfer Method</th><th>Retention Policy</th></tr>
+        <tr>
+          <td><strong>Aladhan API</strong><br>(aladhan.com)</td>
+          <td>Location coordinates (latitude/longitude) only</td>
+          <td>Calculate five daily prayer times based on location</td>
+          <td>HTTPS encrypted</td>
+          <td>Data not stored on their servers according to their privacy policy</td>
+        </tr>
+        <tr>
+          <td><strong>HuggingFace Whisper API</strong><br>(huggingface.co)</td>
+          <td>Audio recording files only (Quran recitation)</td>
+          <td>Convert audio to text for comparison with correct text</td>
+          <td>HTTPS encrypted</td>
+          <td>Recordings deleted immediately after processing — not stored on their servers</td>
+        </tr>
+        <tr>
+          <td><strong>Quran.com API</strong><br>(api.quran.com)</td>
+          <td>No personal data sent — API requests only</td>
+          <td>Fetch Quran text and tafsir</td>
+          <td>HTTPS encrypted</td>
+          <td>N/A — no personal data sent</td>
+        </tr>
+        <tr>
+          <td><strong>EveryAyah</strong><br>(everyayah.com)</td>
+          <td>No personal data sent — audio streaming requests only</td>
+          <td>Stream Quran recitations</td>
+          <td>HTTPS encrypted</td>
+          <td>N/A — no personal data sent</td>
+        </tr>
+      </table>
+
+      <p><strong>Important Note:</strong> The app does <strong>NOT use</strong> any analytics services (Google Analytics, Firebase Analytics, etc.) or any tracking or advertising services. The services listed above are the ONLY ones the app connects to.</p>
+    </div>
   </div>
 
   <!-- Section 6: Local Storage -->
@@ -205,29 +425,217 @@
   <!-- Section 7: Data Retention & Deletion -->
   <div class="section">
     <h2>الاحتفاظ بالبيانات وحذفها</h2>
-    <p>جميع البيانات تُخزَّن محلياً على جهازك فقط. لا يتم إرسال أي بيانات إلى خوادمنا لأننا لا نملك خوادم. عند إزالة التطبيق، تُحذف جميع البيانات تلقائياً.</p>
-    <p class="en">All data is stored locally on your device only. No data is sent to our servers because we do not operate any servers. When you uninstall the app, all data is automatically deleted.</p>
+
+    <h3>مدة الاحتفاظ بالبيانات المحلية:</h3>
+    <ul>
+      <li><strong>إعدادات التطبيق:</strong> تُحفظ حتى يقوم المستخدم بتغييرها أو حذف التطبيق</li>
+      <li><strong>تقدم القراءة والختمات:</strong> تُحفظ حتى حذف التطبيق</li>
+      <li><strong>الأهداف اليومية (حاسب نفسك):</strong> تُحفظ حتى حذف التطبيق</li>
+      <li><strong>إحداثيات الموقع المحفوظة:</strong> تُحفظ حتى يقوم المستخدم بتحديثها أو حذف التطبيق</li>
+      <li><strong>الإشارات المرجعية:</strong> تُحفظ حتى حذف التطبيق</li>
+    </ul>
+
+    <h3>كيفية حذف بياناتك:</h3>
+    <ul>
+      <li><strong>حذف كامل:</strong> قم بإزالة التطبيق من جهازك — سيتم حذف جميع البيانات تلقائياً ونهائياً</li>
+      <li><strong>حذف جزئي:</strong> يمكنك حذف بيانات محددة من داخل التطبيق:
+        <ul>
+          <li>الأهداف اليومية: يمكن إعادة تعيينها يومياً من شاشة "حاسب نفسك"</li>
+          <li>الإشارات المرجعية: يمكن حذفها فردياً من القائمة</li>
+          <li>تقدم الختمة: يمكن إعادة تعيينه من إعدادات الختمة</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>البيانات المرسلة للأطراف الثالثة:</h3>
+    <ul>
+      <li><strong>إحداثيات الموقع (Aladhan API):</strong> لا تُخزَّن على خوادمهم — تُستخدم فقط لحساب مواقيت الصلاة وتُحذف فوراً</li>
+      <li><strong>التسجيلات الصوتية (HuggingFace):</strong> تُحذف فوراً بعد التحويل إلى نص — لا تُخزَّن على خوادمهم</li>
+    </ul>
+
+    <p><strong>نحن لا نملك أي خوادم:</strong> التطبيق لا يرسل أو يخزن أي بيانات على خوادم خاصة بنا. جميع البيانات تُخزَّن محلياً على جهازك فقط.</p>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Data Retention Periods for Local Data:</h3>
+      <ul class="en-list">
+        <li><strong>App settings:</strong> Retained until user changes them or uninstalls the app</li>
+        <li><strong>Reading progress and khatma:</strong> Retained until app is uninstalled</li>
+        <li><strong>Daily targets (Hasib Nafsak):</strong> Retained until app is uninstalled</li>
+        <li><strong>Cached location coordinates:</strong> Retained until user updates them or uninstalls the app</li>
+        <li><strong>Bookmarks:</strong> Retained until app is uninstalled</li>
+      </ul>
+
+      <h3 style="color: #A0BFB4; font-size: 1em;">How to Delete Your Data:</h3>
+      <ul class="en-list">
+        <li><strong>Complete deletion:</strong> Uninstall the app from your device — all data will be automatically and permanently deleted</li>
+        <li><strong>Partial deletion:</strong> You can delete specific data from within the app:
+          <ul class="en-list">
+            <li>Daily targets: Can be reset daily from "Hasib Nafsak" screen</li>
+            <li>Bookmarks: Can be deleted individually from the list</li>
+            <li>Khatma progress: Can be reset from khatma settings</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 style="color: #A0BFB4; font-size: 1em;">Data Sent to Third Parties:</h3>
+      <ul class="en-list">
+        <li><strong>Location coordinates (Aladhan API):</strong> Not stored on their servers — used only to calculate prayer times and deleted immediately</li>
+        <li><strong>Audio recordings (HuggingFace):</strong> Deleted immediately after transcription — not stored on their servers</li>
+      </ul>
+
+      <p><strong>We do not operate any servers:</strong> The app does not send or store any data on our own servers. All data is stored locally on your device only.</p>
+    </div>
   </div>
 
-  <!-- Section 8: Children's Privacy -->
+  <!-- Section 8: Data Security -->
+  <div class="section">
+    <h2>أمن البيانات</h2>
+    <p>نحن نأخذ أمن بياناتك على محمل الجد. إليك كيف نحمي بياناتك:</p>
+    <ul>
+      <li><strong>التخزين المحلي الآمن:</strong> جميع البيانات المحلية تُخزَّن باستخدام AsyncStorage الآمن من React Native</li>
+      <li><strong>التشفير في النقل:</strong> جميع الاتصالات مع الخدمات الخارجية تتم عبر HTTPS المشفر</li>
+      <li><strong>عدم تخزين البيانات الحساسة:</strong> لا نخزن أي بيانات حساسة (كلمات مرور، معلومات مالية، إلخ)</li>
+      <li><strong>أذونات محدودة:</strong> نطلب فقط الأذونات الضرورية لتشغيل الميزات الأساسية</li>
+      <li><strong>عدم المشاركة غير الضرورية:</strong> لا نشارك بياناتك إلا عند الضرورة القصوى للوظيفة (مواقيت الصلاة، تحويل الصوت)</li>
+      <li><strong>مفتوح المصدر:</strong> كود التطبيق متاح للمراجعة — لا توجد عمليات خفية</li>
+    </ul>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Data Security</h3>
+      <p>We take the security of your data seriously. Here's how we protect your data:</p>
+      <ul class="en-list">
+        <li><strong>Secure local storage:</strong> All local data is stored using React Native's secure AsyncStorage</li>
+        <li><strong>Encryption in transit:</strong> All communications with third-party services use encrypted HTTPS</li>
+        <li><strong>No sensitive data storage:</strong> We do not store any sensitive data (passwords, financial info, etc.)</li>
+        <li><strong>Limited permissions:</strong> We request only the permissions necessary for core features</li>
+        <li><strong>No unnecessary sharing:</strong> We share your data only when absolutely necessary for functionality (prayer times, audio transcription)</li>
+        <li><strong>Open source:</strong> App code is available for review — no hidden operations</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 9: Your Rights -->
+  <div class="section">
+    <h2>حقوقك</h2>
+    <p>لديك الحقوق التالية فيما يتعلق ببياناتك:</p>
+    <ul>
+      <li><strong>الحق في الوصول:</strong> يمكنك الوصول إلى جميع بياناتك المحلية من داخل التطبيق في أي وقت</li>
+      <li><strong>الحق في الحذف:</strong> يمكنك حذف جميع بياناتك بإزالة التطبيق، أو حذف بيانات محددة من داخل التطبيق</li>
+      <li><strong>الحق في التحكم:</strong> يمكنك التحكم في الأذونات (الموقع، الميكروفون) من إعدادات جهازك</li>
+      <li><strong>الحق في الاعتراض:</strong> يمكنك رفض أي إذن — التطبيق سيعمل دون الميزات التي تتطلب ذلك الإذن</li>
+      <li><strong>الحق في نقل البيانات:</strong> بياناتك محلية بالكامل — يمكنك نقلها بنسخ التطبيق احتياطياً (إذا كان جهازك يدعم ذلك)</li>
+      <li><strong>الحق في الشفافية:</strong> سياسة الخصوصية هذه توضح بالتفصيل جميع جوانب جمع البيانات واستخدامها</li>
+    </ul>
+    <p>للاستفسارات المتعلقة بحقوقك، راسلنا على: <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></p>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Your Rights</h3>
+      <p>You have the following rights regarding your data:</p>
+      <ul class="en-list">
+        <li><strong>Right to access:</strong> You can access all your local data from within the app at any time</li>
+        <li><strong>Right to deletion:</strong> You can delete all your data by uninstalling the app, or delete specific data from within the app</li>
+        <li><strong>Right to control:</strong> You can control permissions (location, microphone) from your device settings</li>
+        <li><strong>Right to object:</strong> You can deny any permission — the app will work without features requiring that permission</li>
+        <li><strong>Right to data portability:</strong> Your data is entirely local — you can transfer it by backing up the app (if your device supports it)</li>
+        <li><strong>Right to transparency:</strong> This privacy policy details all aspects of data collection and use</li>
+      </ul>
+      <p>For inquiries regarding your rights, contact us at: <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- Section 10: Children's Privacy -->
   <div class="section">
     <h2>خصوصية الأطفال</h2>
-    <p>لا يستهدف التطبيق الأطفال بشكل خاص ولا يجمع بيانات من الأطفال عمداً. التطبيق مناسب لجميع الأعمار.</p>
-    <p class="en">The app does not specifically target children and does not knowingly collect data from children. The app is suitable for all ages.</p>
+    <p>التطبيق مناسب لجميع الأعمار بما في ذلك الأطفال. نحن لا نستهدف الأطفال بشكل خاص ولا نجمع بيانات شخصية من الأطفال عمداً. جميع البيانات المجمعة (كما هو موضح في هذه السياسة) محدودة ومحلية وآمنة.</p>
+    <p class="en">The app is suitable for all ages including children. We do not specifically target children and do not knowingly collect personal information from children. All data collected (as detailed in this policy) is limited, local, and secure.</p>
   </div>
 
-  <!-- Section 9: Changes -->
+  <!-- Section 11: No Analytics or Tracking -->
+  <div class="section">
+    <h2>عدم وجود تحليلات أو تتبع</h2>
+    <p><strong>هذا التطبيق صدقة جارية</strong> — لذلك نحن لا نستخدم أي أدوات تحليلات أو تتبع أو إعلانات:</p>
+    <ul>
+      <li>لا Google Analytics</li>
+      <li>لا Firebase Analytics</li>
+      <li>لا Facebook SDK</li>
+      <li>لا أدوات تتبع سلوك المستخدم</li>
+      <li>لا خرائط حرارية أو تحليل تفاعل</li>
+      <li>لا معرّفات إعلانية</li>
+      <li>لا crash reporting يرسل بيانات شخصية</li>
+    </ul>
+    <p>التطبيق لا يتتبع أو يحلل أو يراقب استخدامك بأي شكل من الأشكال.</p>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">No Analytics or Tracking</h3>
+      <p><strong>This app is sadaqah jariyah (ongoing charity)</strong> — therefore we do not use any analytics, tracking, or advertising tools:</p>
+      <ul class="en-list">
+        <li>No Google Analytics</li>
+        <li>No Firebase Analytics</li>
+        <li>No Facebook SDK</li>
+        <li>No user behavior tracking tools</li>
+        <li>No heatmaps or interaction analysis</li>
+        <li>No advertising identifiers</li>
+        <li>No crash reporting that sends personal data</li>
+      </ul>
+      <p>The app does not track, analyze, or monitor your usage in any way.</p>
+    </div>
+  </div>
+
+  <!-- Section 12: Legal Compliance -->
+  <div class="section">
+    <h2>الامتثال القانوني</h2>
+    <p>تلتزم سياسة الخصوصية هذه بالمتطلبات القانونية التالية:</p>
+    <ul>
+      <li><strong>Google Play Store:</strong> جميع متطلبات Google Play Data Safety</li>
+      <li><strong>GDPR:</strong> اللائحة العامة لحماية البيانات (للمستخدمين في الاتحاد الأوروبي)</li>
+      <li><strong>CCPA:</strong> قانون خصوصية المستهلك في كاليفورنيا (للمستخدمين في كاليفورنيا)</li>
+      <li><strong>حماية خصوصية الأطفال:</strong> COPPA compliance</li>
+    </ul>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Legal Compliance</h3>
+      <p>This privacy policy complies with the following legal requirements:</p>
+      <ul class="en-list">
+        <li><strong>Google Play Store:</strong> All Google Play Data Safety requirements</li>
+        <li><strong>GDPR:</strong> General Data Protection Regulation (for EU users)</li>
+        <li><strong>CCPA:</strong> California Consumer Privacy Act (for California users)</li>
+        <li><strong>Children's Privacy Protection:</strong> COPPA compliance</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Section 13: Changes -->
   <div class="section">
     <h2>التغييرات على سياسة الخصوصية</h2>
-    <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سيتم نشر أي تغييرات على هذه الصفحة مع تحديث تاريخ "آخر تحديث".</p>
-    <p class="en">We may update this privacy policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date.</p>
+    <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سيتم نشر أي تغييرات على هذه الصفحة مع تحديث تاريخ "آخر تحديث". التغييرات الجوهرية ستُعلن داخل التطبيق.</p>
+    <p>يُنصح بمراجعة هذه السياسة بشكل دوري للبقاء على اطلاع بكيفية حماية بياناتك.</p>
+    <p class="en">We may update this privacy policy from time to time. Any changes will be posted on this page with an updated "Last Updated" date. Material changes will be announced within the app.</p>
+    <p class="en">You are advised to review this policy periodically to stay informed about how we protect your data.</p>
   </div>
 
-  <!-- Section 10: Contact -->
+  <!-- Section 14: Contact -->
   <div class="section">
     <h2>تواصل معنا</h2>
-    <p>للتواصل أو الاستفسار بخصوص الخصوصية: <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></p>
-    <p class="en">For privacy-related questions or concerns: <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></p>
+    <p>للتواصل أو الاستفسار بخصوص الخصوصية أو طلب حذف البيانات أو ممارسة حقوقك:</p>
+    <ul>
+      <li><strong>البريد الإلكتروني:</strong> <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></li>
+      <li><strong>اسم التطبيق:</strong> سَنُقْرِئُكَ (Sanuqriuk)</li>
+      <li><strong>معرّف التطبيق:</strong> com.sanuqriuk.app</li>
+      <li><strong>المطور:</strong> Ouf Apps</li>
+    </ul>
+    <p>سنرد على استفساراتك في أقرب وقت ممكن، وعادةً خلال 48 ساعة.</p>
+
+    <div class="en">
+      <h3 style="color: #A0BFB4; font-size: 1em;">Contact Us</h3>
+      <p>For privacy-related questions, data deletion requests, or to exercise your rights:</p>
+      <ul class="en-list">
+        <li><strong>Email:</strong> <a href="mailto:m3ouf@hotmail.com">m3ouf@hotmail.com</a></li>
+        <li><strong>App Name:</strong> سَنُقْرِئُكَ (Sanuqriuk)</li>
+        <li><strong>App ID:</strong> com.sanuqriuk.app</li>
+        <li><strong>Developer:</strong> Ouf Apps</li>
+      </ul>
+      <p>We will respond to your inquiries as soon as possible, typically within 48 hours.</p>
+    </div>
   </div>
 
   <p class="updated">آخر تحديث: ٢١ مارس ٢٠٢٦ | Last Updated: March 21, 2026</p>
